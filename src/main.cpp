@@ -300,10 +300,10 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
   HyprlandAPI::addConfigValueV2(handle, config.consumeScroll);
   HyprlandAPI::addConfigValueV2(handle, config.modifier);
 
-  if (!HyprlandAPI::addDispatcherV2(handle, "macos-zoom", adjustZoom))
-    throw std::runtime_error("macos-zoom: failed to register dispatcher");
-  if (!HyprlandAPI::addLuaFunction(handle, "macos_zoom", "adjust", luaAdjust))
-    throw std::runtime_error("macos-zoom: failed to register Lua function");
+  // Lua configurations use the Lua API. The dispatcher is for legacy configs.
+  if (!HyprlandAPI::addLuaFunction(handle, "macos_zoom", "adjust", luaAdjust) &&
+      !HyprlandAPI::addDispatcherV2(handle, "macos-zoom", adjustZoom))
+    throw std::runtime_error("macos-zoom: failed to register zoom controls");
 
   static auto axisListener = Event::bus()->m_events.input.mouse.axis.listen(
       [](IPointer::SAxisEvent event, Event::SCallbackInfo &info) {

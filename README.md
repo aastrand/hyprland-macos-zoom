@@ -74,8 +74,8 @@ hyprctl eval "hl.plugin.macos_zoom.adjust('reset')"
 hyprctl eval "hl.plugin.macos_zoom.adjust('set 3.5')"
 ```
 
-The native `macos-zoom` dispatcher is also registered for legacy Hyprland
-configurations. Lua configurations should use the Lua API shown above.
+Lua configurations use the API shown above. Legacy Hyprland configurations
+use the native `macos-zoom` dispatcher where that API is available.
 
 Unload with an absolute path; unloading resets every output to 1×.
 
